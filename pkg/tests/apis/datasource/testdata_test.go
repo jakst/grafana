@@ -88,39 +88,39 @@ func TestIntegrationTestDatasource(t *testing.T) {
 		}`, string(jj))
 	})
 
-	t.Run("Call subresources", func(t *testing.T) {
-		client := helper.Org1.Admin.ResourceClient(t, schema.GroupVersionResource{
-			Group:    "testdata.datasource.grafana.app",
-			Version:  "v0alpha1",
-			Resource: "datasources",
-		}).Namespace("default")
-		ctx := context.Background()
+	// t.Run("Call subresources", func(t *testing.T) {
+	// 	client := helper.Org1.Admin.ResourceClient(t, schema.GroupVersionResource{
+	// 		Group:    "testdata.datasource.grafana.app",
+	// 		Version:  "v0alpha1",
+	// 		Resource: "datasources",
+	// 	}).Namespace("default")
+	// 	ctx := context.Background()
 
-		list, err := client.List(ctx, metav1.ListOptions{})
-		require.NoError(t, err)
-		require.Len(t, list.Items, 1, "expected a single connection")
-		require.Equal(t, "test", list.Items[0].GetName(), "with the test uid")
+	// 	list, err := client.List(ctx, metav1.ListOptions{})
+	// 	require.NoError(t, err)
+	// 	require.Len(t, list.Items, 1, "expected a single connection")
+	// 	require.Equal(t, "test", list.Items[0].GetName(), "with the test uid")
 
-		rsp, err := client.Get(ctx, "test", metav1.GetOptions{}, "health")
-		require.NoError(t, err)
-		body, err := rsp.MarshalJSON()
-		require.NoError(t, err)
-		//fmt.Printf("GOT: %v\n", string(body))
-		require.JSONEq(t, `{
-			"apiVersion": "testdata.datasource.grafana.app/v0alpha1",
-			"code": 1,
-			"kind": "HealthCheckResult",
-			"message": "Data source is working",
-			"status": "OK"
-		  }
-		`, string(body))
+	// 	rsp, err := client.Get(ctx, "test", metav1.GetOptions{}, "health")
+	// 	require.NoError(t, err)
+	// 	body, err := rsp.MarshalJSON()
+	// 	require.NoError(t, err)
+	// 	//fmt.Printf("GOT: %v\n", string(body))
+	// 	require.JSONEq(t, `{
+	// 		"apiVersion": "testdata.datasource.grafana.app/v0alpha1",
+	// 		"code": 1,
+	// 		"kind": "HealthCheckResult",
+	// 		"message": "Data source is working",
+	// 		"status": "OK"
+	// 	  }
+	// 	`, string(body))
 
-		// Test connecting to non-JSON marshaled data
-		raw := apis.DoRequest[any](helper, apis.RequestParams{
-			User:   helper.Org1.Admin,
-			Method: "GET",
-			Path:   "/apis/testdata.datasource.grafana.app/v0alpha1/namespaces/default/datasources/test/resource",
-		}, nil)
-		require.Equal(t, `Hello world from test datasource!`, string(raw.Body))
-	})
+	// 	// Test connecting to non-JSON marshaled data
+	// 	raw := apis.DoRequest[any](helper, apis.RequestParams{
+	// 		User:   helper.Org1.Admin,
+	// 		Method: "GET",
+	// 		Path:   "/apis/testdata.datasource.grafana.app/v0alpha1/namespaces/default/datasources/test/resource",
+	// 	}, nil)
+	// 	require.Equal(t, `Hello world from test datasource!`, string(raw.Body))
+	// })
 }

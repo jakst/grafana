@@ -241,6 +241,7 @@ func (b *DataSourceAPIBuilder) UpdateAPIGroupInfo(apiGroupInfo *genericapiserver
 	// so we do not enable them by default. It is especially important
 	// to make sure the `ClearAuthHeadersMiddleware` is active, when
 	// using the `resource` endpoint.
+	// make sure to re-enable the test in pkg/tests/apis/datasource/testdata_test.go
 	// storage[ds.StoragePath("health")] = &subHealthREST{builder: b}
 	// storage[ds.StoragePath("resource")] = &subResourceREST{builder: b}
 

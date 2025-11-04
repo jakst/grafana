@@ -88,6 +88,8 @@ func TestIntegrationTestDatasource(t *testing.T) {
 		}`, string(jj))
 	})
 
+	// this test is commented out because the functionality that it tests,
+	// is also commented out. see more info at pkg/registry/apis/datasource/register.go#L240
 	// t.Run("Call subresources", func(t *testing.T) {
 	// 	client := helper.Org1.Admin.ResourceClient(t, schema.GroupVersionResource{
 	// 		Group:    "testdata.datasource.grafana.app",

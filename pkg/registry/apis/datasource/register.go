@@ -236,8 +236,13 @@ func (b *DataSourceAPIBuilder) UpdateAPIGroupInfo(apiGroupInfo *genericapiserver
 	// Register the raw datasource connection
 	ds := b.datasourceResourceInfo
 	storage[ds.StoragePath("query")] = &subQueryREST{builder: b}
-	storage[ds.StoragePath("health")] = &subHealthREST{builder: b}
-	storage[ds.StoragePath("resource")] = &subResourceREST{builder: b}
+
+	// FIXME: these two endpoints (health and resource) have not been tested yet,
+	// so we do not enable them by default. It is especially important
+	// to make sure the `ClearAuthHeadersMiddleware` is active, when
+	// using the `resource` endpoint.
+	// storage[ds.StoragePath("health")] = &subHealthREST{builder: b}
+	// storage[ds.StoragePath("resource")] = &subResourceREST{builder: b}
 
 	// FIXME: temporarily register both "datasources" and "connections" query paths
 	// This lets us deploy both datasources/{uid}/query and connections/{uid}/query
@@ -268,7 +273,8 @@ func (b *DataSourceAPIBuilder) UpdateAPIGroupInfo(apiGroupInfo *genericapiserver
 
 	// Frontend proxy
 	if len(b.pluginJSON.Routes) > 0 {
-		storage[ds.StoragePath("proxy")] = &subProxyREST{pluginJSON: b.pluginJSON}
+		// FIXME: this endpoint has not been tested yet, so we do not enable it by default.
+		// storage[ds.StoragePath("proxy")] = &subProxyREST{pluginJSON: b.pluginJSON}
 	}
 
 	// Register hardcoded query schemas
